@@ -27,4 +27,13 @@ class Laser {
       line(0, pos, width, pos);
     }
   }
+  
+  //Collision
+  boolean hits(float px, float py, float size) {
+    if (vertical) {
+      return (px + size > pos - thickness/2 && px < pos + thickness/2);
+    } else {
+      return (py + size > pos - thickness/2 && py < pos + thickness/2);
+    }
+  }
 }
