@@ -58,7 +58,6 @@ void draw() {
     textSize(16);
     text("Score: " + score, 10, 20);
     
-    //Draw Blocks
     // Draw blocks
     for (Block b : blocks) {
       b.display();
@@ -71,7 +70,7 @@ void draw() {
       l.display();
 
       // Collision
-      if (l.hits(x, y, boxSize)) {
+      if (l.hits(x, y, boxSize, blocks)) {
         gameOver = true;
       }
     }

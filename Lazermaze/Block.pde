@@ -9,7 +9,7 @@ class Block {
   }
 
   void display() {
-    fill(#000000);
+    fill(#AAAAAA);
     rect(x, y, w, h);
   }
 }
