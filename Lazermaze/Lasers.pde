@@ -1,7 +1,6 @@
 class Laser {
   float pos;
   float speed;
-  float thickness = 4;
   boolean vertical;
 
   Laser(float pos, float speed, boolean vertical) {
@@ -12,66 +11,77 @@ class Laser {
 
   void update() {
     pos += speed;
-
+  
     if (vertical && pos > width) pos = 0;
+    if (vertical && pos < 0) pos = 400;
     if (!vertical && pos > height) pos = 0;
-  }
-
-  void display() {
-    stroke(255, 0, 0);
-    strokeWeight(thickness);
-
-    if (vertical) {
-      line(pos, 0, pos, height);
-    } else {
-      line(0, pos, width, pos);
-    }
+    if (!vertical && pos < 0) pos = 400;
   }
   
-  //Collision
-  boolean hits(float px, float py, float size, ArrayList<Block> blocks) {
 
-  if (vertical) {
+  void display(ArrayList<Block> blocks) {
+    stroke(255, 0, 0);
 
-    // Check if player is touching laser
-    if (px + size > pos - thickness/2 && px < pos + thickness/2) {
+    if (vertical) {
+      float start = 0;
 
-      float playerCenterY = py + size/2;
-
-      // Check if any block is between laser path and player
       for (Block b : blocks) {
-        if (pos > b.x && pos < b.x + b.w) {
-
-          // If block is between laser and player, player is safe
-          if (playerCenterY > b.y && playerCenterY < b.y + b.h) {
-            return false;
-          }
+        if (pos > b.pos.x && pos < b.pos.x + b.w) {
+          line(pos, start, pos, b.pos.y);
+          start = b.pos.y + b.h;
         }
       }
 
-      return true; // no block → hit
-    }
+      line(pos, start, pos, height);
 
-  } else {
-
-    // Horizontal laser
-    if (py + size > pos - thickness/2 && py < pos + thickness/2) {
-
-      float playerCenterX = px + size/2;
+    } else {
+      float start = 0;
 
       for (Block b : blocks) {
-        if (pos > b.y && pos < b.y + b.h) {
-
-          if (playerCenterX > b.x && playerCenterX < b.x + b.w) {
-            return false;
-          }
+        if (pos > b.pos.y && pos < b.pos.y + b.h) {
+          line(start, pos, b.pos.x, pos);
+          start = b.pos.x + b.w;
         }
       }
 
-      return true;
+      line(start, pos, width, pos);
     }
   }
 
-  return false;
-}
+  // 💥 Collision with block protection
+  boolean hits(float px, float py, float size, ArrayList<Block> blocks) {
+
+    if (vertical) {
+      if (px + size > pos && px < pos) {
+
+        float playerCenterY = py + size/2;
+
+        for (Block b : blocks) {
+          if (pos > b.pos.x && pos < b.pos.x + b.w) {
+            if (playerCenterY > b.pos.y && playerCenterY < b.pos.y + b.h) {
+              return false;
+            }
+          }
+        }
+        return true;
+      }
+
+    } else {
+      if (py + size > pos && py < pos) {
+
+        float playerCenterX = px + size/2;
+
+        for (Block b : blocks) {
+          if (pos > b.pos.y && pos < b.pos.y + b.h) {
+            if (playerCenterX > b.pos.x && playerCenterX < b.pos.x + b.w) {
+              return false;
+            }
+          }
+        }
+        return true;
+      }
+    }
+
+    return false;
+  }
 }
