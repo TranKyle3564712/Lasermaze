@@ -8,25 +8,23 @@ class Block {
     this.w = w;
     this.h = h;
 
-    // random movement
-    vel = new PVector(random(-1, 1), random(-1, 1));
+    vel = new PVector(random(-2, 2), random(-2, 2));
   }
 
   void update() {
     pos.add(vel);
 
-    // Bounce off walls
+    // Bounce
     if (pos.x < 0 || pos.x + w > width) {
       vel.x *= -1;
     }
     if (pos.y < 0 || pos.y + h > height) {
       vel.y *= -1;
     }
-   
   }
 
   void display() {
-    fill(#1EE800, 124);
+    fill(30,232,0, 124);
     rect(pos.x, pos.y, w, h);
   }
 }
